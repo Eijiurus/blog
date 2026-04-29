@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import ImageZoom from '../components/ImageZoom.astro';
+import BackToTop from '../components/BackToTop.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'eijiurus',
+  description = 'Notes on systems, code, and life.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Theme: read preference and apply BEFORE any rendering happens -->
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (systemDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="eijiurus" href="/rss.xml" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
+      crossorigin="anonymous"
+    />
+    <title>{title}</title>
+
+    <style>
+      .page {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 4rem;
+        align-items: start;
+      }
+
+      main {
+        padding-block: 2rem 4rem;
+        min-width: 0;
+      }
+
+      @media (max-width: 900px) {
+        .page {
+          grid-template-columns: 1fr;
+          gap: 0;
+          padding: 0 1.25rem;
+        }
+
+        main {
+          padding-block: 1rem 4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <Sidebar />
+      <main>
+        <slot />
+      </main>
+    </div>
+
+    <ImageZoom />
+    <BackToTop />
+  </body>
+</html>

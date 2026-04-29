@@ -1,0 +1,83 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<button id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+  <Icon name="lucide:sun" class="icon icon-light" />
+  <Icon name="lucide:moon" class="icon icon-dark" />
+  <Icon name="lucide:monitor" class="icon icon-system" />
+</button>
+
+<style>
+  #theme-toggle {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: var(--fg-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease;
+  }
+
+  #theme-toggle:hover {
+    color: var(--fg);
+  }
+
+  #theme-toggle .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    display: none;
+  }
+
+  /* Show the icon matching current state */
+  #theme-toggle[data-state='light'] .icon-light { display: inline-block; }
+  #theme-toggle[data-state='dark'] .icon-dark { display: inline-block; }
+  #theme-toggle[data-state='system'] .icon-system { display: inline-block; }
+</style>
+
+<script>
+  type ThemeState = 'light' | 'dark' | 'system';
+
+  const init = () => {
+    const button = document.getElementById('theme-toggle');
+    if (!button) return;
+
+    const getState = (): ThemeState => {
+      const stored = localStorage.getItem('theme');
+      if (stored === 'light' || stored === 'dark') return stored;
+      return 'system';
+    };
+
+    const apply = (state: ThemeState) => {
+      if (state === 'system') {
+        localStorage.removeItem('theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = systemDark ? 'dark' : 'light';
+      } else {
+        localStorage.setItem('theme', state);
+        document.documentElement.dataset.theme = state;
+      }
+      button.dataset.state = state;
+    };
+
+    const cycle = () => {
+      const order: ThemeState[] = ['light', 'dark', 'system'];
+      const current = getState();
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      apply(next);
+    };
+
+    button.addEventListener('click', cycle);
+    button.dataset.state = getState();
+
+    // Update if the user changes OS preference while in 'system' mode
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (getState() === 'system') apply('system');
+    });
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

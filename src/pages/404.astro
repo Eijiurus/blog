@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 · eijiurus" description="Page not found">
+  <div class="not-found">
+    <h1>404</h1>
+    <p class="message">This page doesn't exist, or moved, or was a draft I never finished.</p>
+    <p class="actions">
+      <a href="/">Back to home</a>
+      <span class="dot">·</span>
+      <a href="/archives">Browse archives</a>
+    </p>
+  </div>
+
+  <style>
+    .not-found {
+      padding-block: 4rem;
+      max-width: var(--content-max);
+    }
+
+    h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      color: var(--fg);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .message {
+      color: var(--fg-muted);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .actions {
+      font-size: 0.9rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .actions a {
+      color: var(--fg-muted);
+      text-decoration: none;
+    }
+
+    .actions a:hover {
+      color: var(--accent);
+    }
+
+    .actions .dot {
+      opacity: 0.4;
+    }
+  </style>
+</BaseLayout>

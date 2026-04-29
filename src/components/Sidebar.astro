@@ -1,0 +1,211 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+import ThemeToggle from './ThemeToggle.astro';
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+const categoryCount = new Set(posts.map(p => p.data.category)).size;
+const tagCount = new Set(posts.flatMap(p => p.data.tags)).size;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/archives', label: 'Archives' },
+  { href: '/categories', label: 'Categories', count: categoryCount },
+  { href: '/tags', label: 'Tags', count: tagCount },
+  { href: '/about', label: 'About' },
+];
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+
+const socials = [
+  { href: 'https://github.com/your-handle', icon: 'lucide:github', label: 'GitHub' },
+  { href: 'mailto:hello@eijiurus.com', icon: 'lucide:mail', label: 'Email' },
+  { href: 'https://x.com/your-handle', icon: 'lucide:twitter', label: 'Twitter' },
+  { href: '/rss.xml', icon: 'lucide:rss', label: 'RSS' },
+];
+---
+
+<aside class="sidebar">
+  <div class="sidebar-inner">
+    <a href="/" class="avatar-link">
+      <img src="../../public/avatar.jpg" alt="Jerry" class="avatar" />
+    </a>
+
+    <h1 class="site-title"><a href="/">Eijiurus</a></h1>
+    <p class="bio">Just for fun!</p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num tabular-nums">{posts.length}</div>
+        <div class="stat-label">posts</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num tabular-nums">{categoryCount}</div>
+        <div class="stat-label">categories</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num tabular-nums">{tagCount}</div>
+        <div class="stat-label">tags</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      {navLinks.map(link => (
+        <a href={link.href} class:list={['nav-link', { active: isActive(link.href) }]}>
+          <span>{link.label}</span>
+          {link.count !== undefined && (
+            <span class="nav-count tabular-nums">{link.count}</span>
+          )}
+        </a>
+      ))}
+    </nav>
+
+    <div class="socials">
+      {socials.map(s => (
+        <a href={s.href} aria-label={s.label} class="social-link">
+          <Icon name={s.icon} />
+        </a>
+      ))}
+      <ThemeToggle />
+    </div>
+  </div>
+</aside>
+
+<style>
+  .sidebar-inner {
+    position: sticky;
+    top: 2rem;
+    padding: 2rem 0;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .sidebar-inner::-webkit-scrollbar {
+    width: 0;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar-inner {
+      position: static;
+      max-height: none;
+      overflow: visible;
+    }
+  }
+
+  .avatar-link {
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 1.25rem;
+  }
+
+  .avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-strong);
+    transition: transform 0.3s ease;
+  }
+
+  .avatar:hover {
+    transform: rotate(15deg);
+  }
+
+  .site-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.4rem;
+  }
+
+  .site-title a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .bio {
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0 0 1.5rem;
+  }
+
+  .stats {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--fg);
+    line-height: 1.2;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.15rem;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.75rem;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    color: var(--fg-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.15s ease;
+  }
+
+  .nav-link:hover { color: var(--fg); }
+  .nav-link.active {
+    color: var(--fg);
+    font-weight: 500;
+  }
+
+  .nav-count {
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    opacity: 0.5;
+  }
+
+  .socials {
+    display: flex;
+    gap: 0.85rem;
+  }
+
+  .social-link {
+    color: var(--fg-muted);
+    transition: color 0.15s ease;
+    display: inline-flex;
+  }
+
+  .social-link :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .social-link:hover {
+    color: var(--fg);
+  }
+</style>

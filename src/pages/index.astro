@@ -1,17 +1,82 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
 
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <ul class="post-feed">
+    {posts.map(post => (
+      <li class="post-card">
+        <h2>
+          <a href={`/blog/${post.id}`}>{post.data.title}</a>
+        </h2>
+        <div class="meta tabular-nums">
+          <time datetime={post.data.pubDate.toISOString()}>
+            {formatDate(post.data.pubDate)}
+          </time>
+          <span class="dot">·</span>
+          <a href={`/categories/${post.data.category}`} class="category">
+            {post.data.category}
+          </a>
+        </div>
+        {post.data.description && (
+          <p class="description">{post.data.description}</p>
+        )}
+      </li>
+    ))}
+  </ul>
+
+  <style>
+    .post-feed {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .post-card {
+      padding-block: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-card:first-child { padding-top: 0.5rem; }
+    .post-card:last-child { border-bottom: none; }
+
+    .post-card h2 {
+      font-size: 1.25rem;
+      margin: 0 0 0.4rem;
+      line-height: 1.35;
+    }
+    .post-card h2 a {
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .post-card h2 a:hover {
+      color: var(--accent);
+    }
+
+    .meta {
+      color: var(--fg-muted);
+      font-size: 0.85rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .meta .dot { opacity: 0.5; }
+    .meta a.category {
+      color: var(--fg-muted);
+      text-decoration: none;
+    }
+    .meta a.category:hover { color: var(--accent); }
+
+    .description {
+      color: var(--fg-muted);
+      margin: 0.75rem 0 0;
+      font-size: 0.95rem;
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+// No template — this component is purely a script side-effect.
+---
+
+<script>
+  import mediumZoom from 'medium-zoom';
+
+  const init = () => {
+    const images = document.querySelectorAll<HTMLImageElement>('.prose img');
+    if (images.length === 0) return;
+    mediumZoom(images, {
+      margin: 24,
+      background: 'rgba(0, 0, 0, 0.95)',
+      scrollOffset: 40,
+    });
+  };
+
+  // Run on first load and on Astro view transitions (if you ever enable them)
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style is:global>
+  .medium-zoom-overlay {
+    z-index: 100 !important;
+  }
+  .medium-zoom-image {
+    cursor: zoom-in;
+  }
+  .medium-zoom-image--opened {
+    cursor: zoom-out;
+    z-index: 101 !important;
+  }
+</style>

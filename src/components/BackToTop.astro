@@ -1,0 +1,78 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<button id="back-to-top" aria-label="Back to top">
+  <Icon name="lucide:arrow-up" />
+</button>
+
+<style>
+  #back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    color: var(--fg-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.5rem);
+    transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+    z-index: 50;
+  }
+
+  #back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  #back-to-top:hover {
+    color: var(--fg);
+    border-color: var(--fg-muted);
+  }
+
+  #back-to-top :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    #back-to-top {
+      bottom: 1.25rem;
+      right: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  const init = () => {
+    const button = document.getElementById('back-to-top');
+    if (!button) return;
+
+    const onScroll = () => {
+      if (window.scrollY > 300) {
+        button.classList.add('visible');
+      } else {
+        button.classList.remove('visible');
+      }
+    };
+
+    button.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll(); // initial check
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>
