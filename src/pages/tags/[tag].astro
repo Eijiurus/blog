@@ -2,9 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { isPostVisible } from '../../lib/post-visibility';
 
 export const getStaticPaths = (async () => {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getCollection('blog', isPostVisible);
   const tags = [...new Set(posts.flatMap(p => p.data.tags))];
 
   return tags.map(tag => ({

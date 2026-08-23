@@ -2,8 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Icon } from 'astro-icon/components';
 import { getCollection } from 'astro:content';
+import { isPostVisible } from '../../lib/post-visibility';
 
-const posts = await getCollection('blog', ({ data }) => !data.draft);
+const posts = await getCollection('blog', isPostVisible);
 
 const counts = posts.reduce<Record<string, number>>((acc, post) => {
   const cat = post.data.category;

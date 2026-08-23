@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { isPostVisible } from '../lib/post-visibility';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
+const posts = (await getCollection('blog', isPostVisible))
   .sort((a, b) =>
     Number(b.data.pinned) - Number(a.data.pinned)
     || b.data.pubDate.valueOf() - a.data.pubDate.valueOf()

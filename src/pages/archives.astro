@@ -2,10 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import { isPostVisible } from '../lib/post-visibility';
 
 type Post = CollectionEntry<'blog'>;
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
+const posts = (await getCollection('blog', isPostVisible))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const byYear = posts.reduce<Record<number, Post[]>>((acc, post) => {
