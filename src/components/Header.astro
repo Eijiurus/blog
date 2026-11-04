@@ -1,0 +1,27 @@
+---
+const navItems = [
+  { href: '/', label: '首页' },
+  { href: '/posts', label: '文章' },
+  { href: '/about', label: '关于' },
+];
+
+// 构建时路径可能带尾斜杠（/about/），统一去掉后再比较
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header>
+  <a href="/">Eiji 的博客</a>
+  <nav>
+    <ul>
+      {
+        navItems.map((item) => (
+          <li>
+            <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
