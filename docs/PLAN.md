@@ -140,10 +140,10 @@ blog/
 - **学到**：原子化 CSS、设计 token、OKLCH、`prefers-color-scheme`
 
 ### 阶段 3：内容层（约 1–2 天）
-- [ ] `content.config.ts`：用 glob loader + Zod schema 定义 posts 集合
-- [ ] 文章页 `/posts/[...slug].astro`：`getStaticPaths` + `render()`
-- [ ] 文章列表页、`lib/posts.ts`（排序、过滤 draft/hidden、置顶）
-- [ ] 写第一篇新文章（如"博客搭建记录 #1"），验证 schema
+- [x] `content.config.ts`：用 glob loader + Zod schema 定义 posts 集合
+- [x] 文章页 `/posts/[...slug].astro`：`getStaticPaths` + `render()`
+- [x] 文章列表页、`lib/posts.ts`（排序、过滤 draft/hidden、置顶）
+- [x] 写第一篇新文章（如"博客搭建记录 #1"），验证 schema
 - **学到**：静态生成、动态路由、类型安全的内容
 
 ### 阶段 4：阅读体验（约 1–2 天）

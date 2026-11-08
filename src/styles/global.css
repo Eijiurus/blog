@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "./prose.css";
 
 /* 让 dark: 前缀跟随 <html data-theme="dark">，而不是只跟随系统设置 */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

@@ -1,0 +1,82 @@
+/*
+ * 文章正文排版：在 @tailwindcss/typography 的 .prose 基础上，换成我们自己的 token。
+ * 这里不放进 @layer，未分层的样式优先级高于插件生成的样式，覆盖才会生效。
+ * 颜色都指向主题变量，所以亮/暗切换时自动跟着变，不需要 prose-invert。
+ */
+.prose {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--fg);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--fg);
+  --tw-prose-pre-code: var(--fg);
+  --tw-prose-pre-bg: var(--surface);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+
+  line-height: 1.8;
+}
+
+.prose :where(h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* 链接：常态是低调的下划线，悬停时变成强调色 */
+.prose a {
+  font-weight: inherit;
+  text-decoration-color: var(--border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color 200ms ease-out,
+    text-decoration-color 200ms ease-out;
+}
+
+.prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* 行内代码：去掉插件默认加的反引号，换成浅色底块 */
+.prose :where(code):not(:where(pre code))::before,
+.prose :where(code):not(:where(pre code))::after {
+  content: none;
+}
+
+.prose :where(code):not(:where(pre code)) {
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background-color: var(--surface);
+  font-weight: 400;
+  font-size: 0.875em;
+}
+
+.prose pre {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.prose blockquote {
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* 插件会给引用块首尾加引号，中文语境下不需要 */
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+
+/* 正文图片：与头图同样的圆角和细边框 */
+.prose img {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
