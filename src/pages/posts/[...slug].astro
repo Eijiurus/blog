@@ -75,11 +75,11 @@ const readingTime = getReadingTime(post.body);
         <Image
           src={cover}
           alt={coverAlt ?? ''}
-          widths={[680, 1360]}
-          sizes="(min-width: 728px) 680px, 100vw"
+          widths={[960, 1920]}
+          sizes="(min-width: 1008px) 960px, 100vw"
           loading="eager"
           fetchpriority="high"
-          class="mt-10 aspect-[16/9] w-full rounded-lg border border-border object-cover"
+          class="mt-10 aspect-[2/1] w-full rounded-lg border border-border object-cover"
         />
       )
     }
@@ -88,15 +88,15 @@ const readingTime = getReadingTime(post.body);
       {
         showToc && (
           <>
-            {/* 宽屏：目录固定在正文右侧 */}
-            <aside class="absolute top-0 left-full ml-10 hidden h-full w-52 xl:block">
+            {/* 大屏（≥1536px）：目录固定在正文右侧；正文 960px 宽，更小的屏幕放不下 */}
+            <aside class="absolute top-0 left-full ml-10 hidden h-full w-52 2xl:block">
               <nav aria-label="目录" class="sticky font-ui top-12 max-h-[calc(100dvh-6rem)] overflow-y-auto">
                 <p class="mb-3 text-xs font-medium text-muted">目录</p>
                 <TOC headings={tocHeadings} />
               </nav>
             </aside>
             {/* 窄屏：正文上方的折叠目录 */}
-            <details class="group mb-10 rounded-lg border border-border px-4 py-3 xl:hidden">
+            <details class="group mb-10 rounded-lg border border-border px-4 py-3 2xl:hidden">
               <summary class="cursor-pointer list-none text-sm font-medium text-muted [&::-webkit-details-marker]:hidden">
                 <span class="inline-block w-4 transition-transform duration-200 group-open:rotate-90">›</span>
                 目录
