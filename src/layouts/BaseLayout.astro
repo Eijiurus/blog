@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -20,10 +23,23 @@ const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
+    <!-- 在页面渲染前确定主题，避免先闪一下亮色再变暗（FOUC） -->
+    <script is:inline>
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
-  <body>
+  <body class="flex min-h-dvh flex-col">
     <Header />
-    <main>
+    <main class="mx-auto w-full max-w-content flex-1 px-6">
       <slot />
     </main>
     <Footer />

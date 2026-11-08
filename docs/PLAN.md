@@ -134,7 +134,7 @@ blog/
 
 ### 阶段 2：设计系统（约 1–2 天）
 - [ ] 接入 Tailwind v4，在 `global.css` 用 `@theme` 定义颜色、字体、间距 token
-- [ ] 选字体（英文 Inter / Geist，中文用系统字体栈），配好正文排版（`@tailwindcss/typography`）
+- [x] 选字体（英文 Geist，中文用系统字体栈；正文排版 `@tailwindcss/typography` 挪到阶段 3，有了 Markdown 再调）
 - [ ] 亮/暗主题：跟随系统 + 手动切换，处理首屏闪烁（FOUC）
 - [ ] 按视觉规范调出一套亮色 / 暗色配色
 - **学到**：原子化 CSS、设计 token、OKLCH、`prefers-color-scheme`

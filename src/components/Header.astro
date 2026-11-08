@@ -1,4 +1,6 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
+
 const navItems = [
   { href: '/', label: '首页' },
   { href: '/posts', label: '文章' },
@@ -9,19 +11,24 @@ const navItems = [
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header>
-  <a href="/">Eiji 的博客</a>
-  <nav>
-    <ul>
+<header class="mx-auto flex w-full max-w-content items-center justify-between px-6 py-8">
+  <a href="/" class="font-medium tracking-tight">Eiji 的博客</a>
+  <nav class="flex items-center gap-1">
+    <ul class="flex items-center gap-1 text-sm">
       {
         navItems.map((item) => (
           <li>
-            <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
+            <a
+              href={item.href}
+              aria-current={currentPath === item.href ? 'page' : undefined}
+              class="rounded-md px-3 py-1.5 text-muted transition-colors duration-200 hover:text-fg aria-[current=page]:text-fg"
+            >
               {item.label}
             </a>
           </li>
         ))
       }
     </ul>
+    <ThemeToggle />
   </nav>
 </header>

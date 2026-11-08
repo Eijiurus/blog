@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* 让 dark: 前缀跟随 <html data-theme="dark">，而不是只跟随系统设置 */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- 1. 主题变量：亮色 / 暗色各一套 ---------- */
+
+:root {
+  --bg: oklch(99% 0.002 260);
+  --surface: oklch(97% 0.003 260);
+  --fg: oklch(24% 0.01 260);
+  --muted: oklch(52% 0.012 260);
+  --border: oklch(92% 0.005 260);
+  --accent: oklch(55% 0.15 255);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: oklch(17% 0.006 260);
+  --surface: oklch(21% 0.007 260);
+  --fg: oklch(93% 0.006 260);
+  --muted: oklch(68% 0.012 260);
+  --border: oklch(29% 0.008 260);
+  --accent: oklch(76% 0.12 250);
+  color-scheme: dark;
+}
+
+/* ---------- 2. 设计 token：注册给 Tailwind，生成 bg-bg、text-muted 等类名 ---------- */
+
+@theme inline {
+  /* 清空 Tailwind 自带的调色板，只保留我们自己的几种颜色 */
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+
+  --font-sans:
+    "Geist Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --container-content: 42.5rem;
+}
+
+/* ---------- 3. 全局基础样式 ---------- */
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--accent) 25%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
