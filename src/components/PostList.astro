@@ -1,0 +1,30 @@
+---
+import { formatShortDate, toISODate } from '../lib/date';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  /** 列表跨年份时显示完整日期（2026-11-08），按年分组时只显示月日（11/08） */
+  showYear?: boolean;
+}
+
+const { posts, showYear = false } = Astro.props;
+---
+
+<ul>
+  {
+    posts.map((post) => (
+      <li>
+        <a
+          href={`/posts/${post.id}`}
+          class="-mx-3 flex items-baseline gap-4 rounded-md px-3 py-2 transition-colors duration-200 hover:bg-surface"
+        >
+          <time datetime={toISODate(post.data.pubDate)} class="shrink-0 font-mono text-sm text-muted tabular-nums">
+            {showYear ? toISODate(post.data.pubDate) : formatShortDate(post.data.pubDate)}
+          </time>
+          <span>{post.data.title}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

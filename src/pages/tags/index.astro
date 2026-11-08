@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getListedPosts, getTags } from '../../lib/posts';
+
+const tags = getTags(await getListedPosts());
+---
+
+<BaseLayout title="标签" description="按标签浏览文章">
+  <section class="py-12">
+    <h1 class="text-3xl font-semibold tracking-tight">标签</h1>
+    {
+      tags.length > 0 ? (
+        <ul class="mt-10 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <li>
+              <a
+                href={`/tags/${tag.slug}`}
+                class="flex items-center gap-1.5 rounded-md border border-border px-3 py-1 text-sm transition-colors duration-200 hover:bg-surface"
+              >
+                <span class="text-muted">#</span>
+                {tag.name}
+                <span class="font-mono text-xs text-muted tabular-nums">{tag.posts.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-10 text-muted">还没有标签。</p>
+      )
+    }
+  </section>
+</BaseLayout>

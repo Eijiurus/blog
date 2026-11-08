@@ -1,0 +1,25 @@
+---
+import { groupByYear, type Post } from '../lib/posts';
+import PostList from './PostList.astro';
+
+interface Props {
+  posts: Post[];
+}
+
+const groups = groupByYear(Astro.props.posts);
+---
+
+{
+  groups.length > 0 ? (
+    groups.map(([year, posts]) => (
+      <section class="mt-12 first:mt-0">
+        <h2 class="font-mono text-sm text-muted">{year}</h2>
+        <div class="mt-3">
+          <PostList posts={posts} />
+        </div>
+      </section>
+    ))
+  ) : (
+    <p class="text-muted">还没有文章。</p>
+  )
+}

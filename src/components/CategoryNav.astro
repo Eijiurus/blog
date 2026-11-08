@@ -1,0 +1,40 @@
+---
+import { CATEGORIES, CATEGORY_LABELS, type Category } from '../lib/posts';
+
+interface Props {
+  /** 当前所在的分类；不传表示"全部" */
+  current?: Category;
+  counts: Record<Category | 'all', number>;
+}
+
+const { current, counts } = Astro.props;
+
+const items = [
+  { href: '/posts', label: '全部', count: counts.all, active: current === undefined },
+  ...CATEGORIES.map((category) => ({
+    href: `/${category}`,
+    label: CATEGORY_LABELS[category],
+    count: counts[category],
+    active: current === category,
+  })),
+];
+---
+
+<nav aria-label="分类">
+  <ul class="flex flex-wrap gap-1 text-sm">
+    {
+      items.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={item.active ? 'page' : undefined}
+            class="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-muted transition-colors duration-200 hover:text-fg aria-[current=page]:bg-surface aria-[current=page]:text-fg"
+          >
+            {item.label}
+            <span class="font-mono text-xs tabular-nums opacity-60">{item.count}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
