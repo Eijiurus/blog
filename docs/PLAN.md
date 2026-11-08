@@ -147,11 +147,11 @@ blog/
 - **学到**：静态生成、动态路由、类型安全的内容
 
 ### 阶段 4：阅读体验（约 1–2 天）
-- [ ] Expressive Code 代码块（跟随主题切换）
-- [ ] KaTeX 数学公式、callout 提示块
-- [ ] 文章目录 TOC + 滚动高亮（IntersectionObserver）
-- [ ] 阅读时长、图片优化（`astro:assets`）、点击放大
-- [ ] 写"返回顶部"按钮和上一篇/下一篇导航
+- [x] Expressive Code 代码块（跟随主题切换）
+- [x] KaTeX 数学公式、callout 提示块
+- [x] 文章目录 TOC + 滚动高亮（scroll + requestAnimationFrame）
+- [x] 阅读时长、图片优化（`astro:assets`）、点击放大
+- [x] 写"返回顶部"按钮和上一篇/下一篇导航
 - **学到**：remark/rehype 插件管线、浏览器 API
 
 ### 阶段 5：信息架构（约 1 天）

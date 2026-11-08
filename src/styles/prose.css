@@ -80,3 +80,106 @@
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+
+/* 点击目录跳转时，标题上方留出一点空间，不贴着窗口顶部 */
+.prose :where(h2, h3) {
+  scroll-margin-top: 1.5rem;
+}
+
+/* 独立公式在窄屏上可能过宽，允许横向滚动而不是撑破页面 */
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25em;
+}
+
+/* ---------- 提示块 ---------- */
+
+.prose [data-callout] {
+  --callout: var(--muted);
+  margin-block: 1.5em;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid color-mix(in oklch, var(--callout) 25%, var(--border));
+  border-radius: 8px;
+  background-color: color-mix(in oklch, var(--callout) 5%, var(--bg));
+}
+
+.prose :is([data-callout-type="note"], [data-callout-type="info"], [data-callout-type="important"]) {
+  --callout: var(--accent);
+}
+
+.prose :is([data-callout-type="tip"], [data-callout-type="success"]) {
+  --callout: var(--success);
+}
+
+.prose :is([data-callout-type="warning"], [data-callout-type="caution"], [data-callout-type="question"]) {
+  --callout: var(--warning);
+}
+
+.prose :is([data-callout-type="danger"], [data-callout-type="bug"]) {
+  --callout: var(--danger);
+}
+
+.prose [data-callout-title] {
+  color: var(--callout);
+  font-size: 0.875em;
+  font-weight: 600;
+}
+
+.prose [data-callout-body] > :first-child {
+  margin-top: 0.5em;
+}
+
+.prose [data-callout-body] > :last-child {
+  margin-bottom: 0;
+}
+
+/* 可折叠的提示块：用 <details>/<summary> 实现，换掉浏览器默认的三角箭头 */
+.prose summary[data-callout-title] {
+  cursor: pointer;
+  list-style: none;
+}
+
+.prose summary[data-callout-title]::-webkit-details-marker {
+  display: none;
+}
+
+.prose summary[data-callout-title]::before {
+  content: "›";
+  display: inline-block;
+  width: 1em;
+  transition: transform 200ms ease-out;
+}
+
+.prose details[open] > summary[data-callout-title]::before {
+  transform: rotate(90deg);
+}
+
+/* 任务列表：复选框本身就是标记，去掉列表圆点 */
+.prose .contains-task-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .task-list-item {
+  padding-left: 0;
+}
+
+.prose .task-list-item input {
+  margin: 0 0.5em 0 0;
+  accent-color: var(--accent);
+}
+
+/* 脚注区：字号小一号，和正文用分隔线隔开 */
+.prose .footnotes {
+  margin-top: 3em;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875em;
+}
+
+.prose .footnotes h2 {
+  margin-top: 0;
+  font-size: 1em;
+}

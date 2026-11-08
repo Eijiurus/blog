@@ -1,0 +1,74 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<ul class="space-y-1 text-sm">
+  {
+    headings.map((heading) => (
+      <li>
+        <a
+          href={`#${heading.slug}`}
+          data-toc-link={heading.slug}
+          class:list={[
+            'block border-l border-border py-1 text-muted transition-colors duration-200 hover:text-fg',
+            'aria-[current=location]:border-fg aria-[current=location]:text-fg',
+            heading.depth === 3 ? 'pl-6' : 'pl-3',
+          ]}
+        >
+          {heading.text}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  // 滚动时高亮当前所在的章节：找出最后一个已经滚过窗口顶部附近的标题
+  const OFFSET = 120;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  const slugs = [...new Set(links.map((link) => link.dataset.tocLink!))];
+  const headings = slugs
+    .map((slug) => document.getElementById(slug))
+    .filter((el): el is HTMLElement => el !== null);
+
+  function update() {
+    let active: HTMLElement | undefined;
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top > OFFSET) break;
+      active = heading;
+    }
+    // 滚到页面底部时，最后几个标题可能永远到不了顶部，直接算最后一个
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) active = headings.at(-1);
+
+    for (const link of links) {
+      if (link.dataset.tocLink === active?.id) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  // 用 requestAnimationFrame 节流：每一帧最多计算一次
+  let ticking = false;
+  addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    },
+    { passive: true },
+  );
+  update();
+</script>

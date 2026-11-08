@@ -14,6 +14,10 @@
   --muted: oklch(52% 0.012 260);
   --border: oklch(92% 0.005 260);
   --accent: oklch(55% 0.15 255);
+  /* 语义色：只用在提示块上 */
+  --success: oklch(56% 0.13 155);
+  --warning: oklch(66% 0.15 70);
+  --danger: oklch(57% 0.19 25);
   color-scheme: light;
 }
 
@@ -24,6 +28,9 @@
   --muted: oklch(68% 0.012 260);
   --border: oklch(29% 0.008 260);
   --accent: oklch(76% 0.12 250);
+  --success: oklch(74% 0.13 155);
+  --warning: oklch(80% 0.13 75);
+  --danger: oklch(72% 0.15 25);
   color-scheme: dark;
 }
 
