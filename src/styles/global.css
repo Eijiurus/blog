@@ -46,9 +46,10 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
 
-  --font-sans:
-    "Geist Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-    "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  /* 正文和标题：思源宋体；本地已装的宋体作为加载完成前的后备 */
+  --font-serif: "Noto Serif SC Variable", "Songti SC", "STSong", "SimSun", serif;
+  /* 站点名、导航、目录等界面文字：英文用 Quicksand，中文回落到思源宋体 */
+  --font-ui: "Quicksand Variable", "Noto Serif SC Variable", "Songti SC", serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
   --container-content: 42.5rem;
@@ -60,7 +61,7 @@
   html {
     background-color: var(--bg);
     color: var(--fg);
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     line-height: 1.75;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;

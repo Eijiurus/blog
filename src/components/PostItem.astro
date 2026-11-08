@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { toISODate } from '../lib/date';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, category, cover, coverAlt } = post.data;
+---
+
+<a href={`/posts/${post.id}`} class="group flex items-start gap-5 py-6 sm:gap-8">
+  <div class="min-w-0 flex-1">
+    <h3 class="text-lg font-semibold text-pretty transition-colors duration-200 group-hover:text-accent">{title}</h3>
+    {description && <p class="mt-2 line-clamp-2 text-sm text-muted">{description}</p>}
+    <p class="mt-3 text-sm text-muted">
+      <time datetime={toISODate(pubDate)}>{toISODate(pubDate)}</time>
+      <span aria-hidden="true"> · </span>
+      {category}
+    </p>
+  </div>
+  {
+    cover && (
+      <Image
+        src={cover}
+        alt={coverAlt ?? ''}
+        widths={[112, 224, 352]}
+        sizes="(min-width: 640px) 176px, 112px"
+        class="aspect-[16/10] w-28 shrink-0 rounded-md border border-border object-cover sm:w-44"
+      />
+    )
+  }
+</a>

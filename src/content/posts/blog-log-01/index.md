@@ -2,13 +2,14 @@
 title: '博客搭建记录 #1：从零开始'
 description: 用 Astro 7 + Tailwind CSS v4 重新搭建个人博客的第一篇记录。
 pubDate: 2026-11-08
-category: study
+category: 学习
+cover: ./cover.jpeg
 tags: [Astro, 前端, 博客]
 ---
 
 这是新博客的第一篇文章。旧博客清空之后，我决定从零开始，一步步把它重新搭起来，顺便把现代前端的技术栈系统地过一遍。
 
-> [!note] jjj
+> [!note] Note
 >
 > asdaskdjkal
 

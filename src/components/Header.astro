@@ -1,12 +1,11 @@
 ---
-import { CATEGORIES } from '../lib/posts';
 import { SITE } from '../site';
 import ThemeToggle from './ThemeToggle.astro';
 
 // match：哪些路径前缀算作这个导航项的"所在栏目"
 const navItems = [
   { href: '/', label: '首页', match: [] },
-  { href: '/posts', label: '文章', match: ['/posts', ...CATEGORIES.map((c) => `/${c}`)] },
+  { href: '/posts', label: '文章', match: ['/posts', '/categories'] },
   { href: '/tags', label: '标签', match: ['/tags'] },
   { href: '/about', label: '关于', match: ['/about'] },
 ];
@@ -18,8 +17,8 @@ const isInSection = (match: string[]) =>
   match.some((prefix) => currentPath === prefix || currentPath.startsWith(`${prefix}/`));
 ---
 
-<header class="mx-auto flex w-full max-w-content items-center justify-between px-6 py-8">
-  <a href="/" class="font-medium tracking-tight">{SITE.title}</a>
+<header class="mx-auto flex w-full font-ui max-w-content items-center justify-between px-6 py-8">
+  <a href="/" class="font-medium">{SITE.title}</a>
   <nav class="flex items-center gap-1">
     <ul class="flex items-center gap-1 text-sm">
       {

@@ -1,26 +1,28 @@
 ---
-import { CATEGORIES, CATEGORY_LABELS, type Category } from '../lib/posts';
+import { categoryHref, type Group } from '../lib/posts';
 
 interface Props {
-  /** 当前所在的分类；不传表示"全部" */
-  current?: Category;
-  counts: Record<Category | 'all', number>;
+  categories: Group[];
+  /** 全部文章数 */
+  total: number;
+  /** 当前所在分类的 slug；不传表示"全部" */
+  current?: string;
 }
 
-const { current, counts } = Astro.props;
+const { categories, total, current } = Astro.props;
 
 const items = [
-  { href: '/posts', label: '全部', count: counts.all, active: current === undefined },
-  ...CATEGORIES.map((category) => ({
-    href: `/${category}`,
-    label: CATEGORY_LABELS[category],
-    count: counts[category],
-    active: current === category,
+  { href: '/posts', label: '全部', count: total, active: current === undefined },
+  ...categories.map((category) => ({
+    href: categoryHref(category.name),
+    label: category.name,
+    count: category.posts.length,
+    active: current === category.slug,
   })),
 ];
 ---
 
-<nav aria-label="分类">
+<nav aria-label="分类" class="font-ui">
   <ul class="flex flex-wrap gap-1 text-sm">
     {
       items.map((item) => (
@@ -31,7 +33,7 @@ const items = [
             class="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-muted transition-colors duration-200 hover:text-fg aria-[current=page]:bg-surface aria-[current=page]:text-fg"
           >
             {item.label}
-            <span class="font-mono text-xs tabular-nums opacity-60">{item.count}</span>
+            <span class="text-xs tabular-nums opacity-60">{item.count}</span>
           </a>
         </li>
       ))

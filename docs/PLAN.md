@@ -53,7 +53,7 @@
 | 维度 | 规范 |
 | --- | --- |
 | 配色 | 中性灰阶为主（背景 / 正文 / 次要文字 / 边框 4 档），**只用一个强调色**，只出现在链接、焦点和少量高亮上 |
-| 字体 | 英文 Geist（或 Inter），代码 Geist Mono；中文用系统字体（苹方 / 思源黑体）；全站最多 2 种字重 |
+| 字体 | 参考 zackwu.com：正文和标题用思源宋体（Noto Serif SC），站点名 / 导航 / 目录用 Quicksand，代码用 Geist Mono |
 | 字号 | 固定的字号阶梯（如 14 / 16 / 18 / 24 / 32），不随手写数值 |
 | 间距 | 4px 基准（4 / 8 / 12 / 16 / 24 / 32 / 48 / 64），大量留白 |
 | 布局 | 单栏居中、内容宽度约 680px；宽屏下目录浮在右侧 |
@@ -67,7 +67,7 @@
 首页 /            自我介绍 + 置顶文章 + 最近更新
 文章 /posts       全部文章列表（按年份分组）
   └ /posts/[slug] 文章页：标题、日期、阅读时长、标签、正文、侧边目录、上一篇/下一篇
-分类              学习 /study · 生活 /life · 周记 /weekly
+分类 /categories/[名称]  由文章 frontmatter 的 category 自动生成
 标签 /tags        标签云 → /tags/[tag]
 关于 /about
 搜索              ⌘K 弹出（React island + Pagefind）
@@ -81,7 +81,7 @@ title: 'Jobs for CPP'
 pubDate: 2026-04-03
 updatedDate: 2026-05-01   # 可选
 description: '...'
-category: study            # study | life | weekly
+category: 学习             # 直接写分类名，新名称自动成为新分类
 tags: [Career, C++]
 cover: ./_images/cover.png # 可选，走 astro:assets 优化
 draft: false               # 构建时不输出

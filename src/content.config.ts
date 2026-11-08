@@ -12,7 +12,8 @@ const posts = defineCollection({
       description: z.string().optional(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
-      category: z.enum(['study', 'life', 'weekly']),
+      // 分类直接写名称（如 学习、生活），不需要提前定义：出现新名称就多一个分类
+      category: z.string().trim().min(1),
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),

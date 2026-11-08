@@ -2,16 +2,16 @@
 import CategoryNav from '../../components/CategoryNav.astro';
 import PostArchive from '../../components/PostArchive.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCategoryCounts, getListedPosts } from '../../lib/posts';
+import { getCategories, getListedPosts } from '../../lib/posts';
 
 const posts = await getListedPosts();
 ---
 
 <BaseLayout title="文章" description="全部文章">
   <section class="py-12">
-    <h1 class="text-3xl font-semibold tracking-tight">文章</h1>
+    <h1 class="text-3xl font-semibold">文章</h1>
     <div class="mt-6">
-      <CategoryNav counts={getCategoryCounts(posts)} />
+      <CategoryNav categories={getCategories(posts)} total={posts.length} />
     </div>
     <div class="mt-12">
       <PostArchive posts={posts} />

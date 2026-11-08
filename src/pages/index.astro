@@ -15,7 +15,7 @@ const recent = posts.filter((post) => !post.data.pinned).slice(0, RECENT_COUNT);
 
 <BaseLayout title={SITE.title}>
   <section class="py-12">
-    <h1 class="text-3xl font-semibold tracking-tight">你好，我是 {SITE.author}</h1>
+    <h1 class="text-3xl font-semibold">你好，我是 {SITE.author}</h1>
     <p class="mt-4 text-muted">{SITE.intro}</p>
   </section>
 

@@ -1,6 +1,6 @@
 ---
 import { formatDate, toISODate } from '../lib/date';
-import { CATEGORY_LABELS, type Post } from '../lib/posts';
+import type { Post } from '../lib/posts';
 
 interface Props {
   post: Post;
@@ -17,7 +17,7 @@ const { title, description, pubDate, category } = post.data;
   <p class="text-xs text-muted">
     <time datetime={toISODate(pubDate)}>{formatDate(pubDate)}</time>
     <span aria-hidden="true"> · </span>
-    {CATEGORY_LABELS[category]}
+    {category}
   </p>
   <h3 class="mt-2 font-medium">{title}</h3>
   {description && <p class="mt-1.5 text-sm text-muted">{description}</p>}

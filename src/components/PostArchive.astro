@@ -1,6 +1,6 @@
 ---
 import { groupByYear, type Post } from '../lib/posts';
-import PostList from './PostList.astro';
+import PostItem from './PostItem.astro';
 
 interface Props {
   posts: Post[];
@@ -13,10 +13,14 @@ const groups = groupByYear(Astro.props.posts);
   groups.length > 0 ? (
     groups.map(([year, posts]) => (
       <section class="mt-12 first:mt-0">
-        <h2 class="font-mono text-sm text-muted">{year}</h2>
-        <div class="mt-3">
-          <PostList posts={posts} />
-        </div>
+        <h2 class="border-b border-border pb-3 font-ui text-sm text-muted">{year}</h2>
+        <ul class="divide-y divide-border">
+          {posts.map((post) => (
+            <li>
+              <PostItem post={post} />
+            </li>
+          ))}
+        </ul>
       </section>
     ))
   ) : (

@@ -7,7 +7,7 @@ const tags = getTags(await getListedPosts());
 
 <BaseLayout title="标签" description="按标签浏览文章">
   <section class="py-12">
-    <h1 class="text-3xl font-semibold tracking-tight">标签</h1>
+    <h1 class="text-3xl font-semibold">标签</h1>
     {
       tags.length > 0 ? (
         <ul class="mt-10 flex flex-wrap gap-2">

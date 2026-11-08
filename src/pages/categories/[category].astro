@@ -1,0 +1,36 @@
+---
+import CategoryNav from '../../components/CategoryNav.astro';
+import PostArchive from '../../components/PostArchive.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCategories, getListedPosts, type Group } from '../../lib/posts';
+
+// 有文章的分类才生成页面：文章里出现新分类就多一页，某个分类没有文章了就自动消失
+export async function getStaticPaths() {
+  const posts = await getListedPosts();
+  const categories = getCategories(posts);
+  return categories.map((category) => ({
+    params: { category: category.slug },
+    props: { category, categories, total: posts.length },
+  }));
+}
+
+interface Props {
+  category: Group;
+  categories: Group[];
+  total: number;
+}
+
+const { category, categories, total } = Astro.props;
+---
+
+<BaseLayout title={category.name} description={`${category.name}分类下的文章`}>
+  <section class="py-12">
+    <h1 class="text-3xl font-semibold">{category.name}</h1>
+    <div class="mt-6">
+      <CategoryNav categories={categories} total={total} current={category.slug} />
+    </div>
+    <div class="mt-12">
+      <PostArchive posts={category.posts} />
+    </div>
+  </section>
+</BaseLayout>

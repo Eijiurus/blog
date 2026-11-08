@@ -2,7 +2,7 @@
 title: Markdown 写作速查
 description: 这个博客支持的所有写作语法，写文章时对照着用。
 pubDate: 2026-11-08
-category: study
+category: 学习
 tags: [写作]
 hidden: true
 ---

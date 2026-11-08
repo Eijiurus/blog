@@ -28,7 +28,7 @@ export default defineConfig({
         codeBackground: 'var(--surface)',
         codeFontFamily: "'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace",
         codeFontSize: '0.875rem',
-        uiFontFamily: 'inherit',
+        uiFontFamily: "'Quicksand Variable', sans-serif",
         // 高亮 / 新增 / 删除行的底色：降低浓度，标记色相对齐强调色
         textMarkers: {
           markHue: '255',
