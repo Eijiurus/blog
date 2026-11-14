@@ -3,6 +3,7 @@ title: 'CSAPP #1：从零开始'
 description: 用 Astro 7 + Tailwind CSS v4 重新搭建个人博客的第一篇记录。
 pubDate: 2026-11-08
 category: CSAPP
+cover: ./cover.jpeg
 tags: [Computer Science]
 ---
 

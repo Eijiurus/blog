@@ -179,8 +179,8 @@ blog/
 - **学到**：专业项目怎么保证质量
 
 ### 阶段 9：部署上线（约 0.5 天）
-- [ ] GitHub Actions：先跑 lint + check，再 build，最后 deploy
-- [ ] `public/CNAME` 绑定 `blog.eijiurus.com`，HTTPS
+- [x] GitHub Actions：install → build → deploy（lint + check 等阶段 8 做完再加到 build 前面）
+- [x] `public/CNAME` 绑定 `blog.eijiurus.com`，HTTPS 由 Cloudflare 代理提供
 - **学到**：CI/CD
 
 ### 阶段 10：持续扩展（随时）

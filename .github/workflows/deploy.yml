@@ -1,0 +1,47 @@
+name: Deploy to GitHub Pages
+
+# 什么时候运行：推送到 main，或者在 GitHub 网页上手动点 "Run workflow"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# GITHUB_TOKEN 的权限：只读代码、可以发布 Pages、可以签发部署用的 OIDC 令牌
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只跑一个部署；新推送排队，不打断正在进行的发布
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # 不写 version：自动读取 package.json 的 packageManager 字段，和本地版本一致
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      # --frozen-lockfile：严格按 pnpm-lock.yaml 安装，锁文件和 package.json 不一致就直接失败
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # 把 dist/ 打包成 Pages 专用的构建产物，交给下一个 job
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

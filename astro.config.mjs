@@ -11,6 +11,8 @@ import { calloutOptions } from './src/lib/callouts.ts';
 
 // https://astro.build/config
 export default defineConfig({
+  // 站点的正式地址：以后生成 RSS、sitemap、分享卡片的绝对链接都靠它
+  site: 'https://blog.eijiurus.com',
   vite: {
     plugins: [tailwindcss()],
   },
